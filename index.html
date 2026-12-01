@@ -99,7 +99,7 @@
       grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
       gap: 40px;
-      padding: 64px 0 48px;
+      padding: 60px 0 44px;
     }
 
     .pill {
@@ -129,7 +129,7 @@
     .hero p {
       color: var(--text-muted);
       font-size: 1.1rem;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       max-width: 540px;
     }
 
@@ -137,30 +137,38 @@
     .download-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
     .store-btn {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 14px 24px;
+      padding: 14px 22px;
       border-radius: 16px;
       text-decoration: none;
       color: #fff;
       font-weight: 700;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      min-width: 235px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      min-width: 225px;
+      cursor: pointer;
     }
 
     .store-btn:hover {
       transform: translateY(-3px);
+      filter: brightness(1.08);
     }
 
     .btn-indus {
-      background: linear-gradient(135deg, #5f259f 0%, #3b136b 100%);
+      background: linear-gradient(135deg, #6a2cb3 0%, #3b136b 100%);
       box-shadow: 0 10px 25px rgba(95, 37, 159, 0.45);
+    }
+
+    .btn-amazon {
+      background: linear-gradient(135deg, #ff9900 0%, #e65100 100%);
+      box-shadow: 0 10px 25px rgba(255, 153, 0, 0.38);
+      color: #090b16;
     }
 
     .btn-apk {
@@ -168,22 +176,16 @@
       box-shadow: 0 10px 25px rgba(0, 200, 83, 0.35);
     }
 
-    .btn-amazon {
-      background: linear-gradient(135deg, #ff9900 0%, #e65100 100%);
-      box-shadow: 0 10px 25px rgba(255, 153, 0, 0.35);
-      color: #090b16;
-    }
-
     .btn-text small {
       display: block;
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .btn-text span {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 900;
     }
 
@@ -199,6 +201,7 @@
       padding: 44px 24px;
       position: relative;
       backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .scene {
@@ -248,7 +251,7 @@
     .color-dots {
       display: flex;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .dot {
@@ -257,12 +260,40 @@
       border-radius: 50%;
     }
 
+    /* Trust / Highlights Bar */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 10px 0 46px;
+    }
+
+    .highlight-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .highlight-box span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     /* Features Grid */
     .section-title {
       text-align: center;
       font-size: 2rem;
       font-weight: 900;
-      margin: 30px 0 32px;
+      margin: 20px 0 32px;
     }
 
     .features {
@@ -336,6 +367,9 @@
       .download-group {
         justify-content: center;
       }
+      .highlights {
+        grid-template-columns: 1fr;
+      }
       footer {
         flex-direction: column;
         text-align: center;
@@ -362,24 +396,15 @@
 
     <section class="hero">
       <div>
-        <div class="pill">● Live &amp; Free to Play on Android</div>
+        <div class="pill">● Now Live on Indus &amp; Amazon Appstore</div>
         <h1>Roll the 3D Dice.<br />Rule the Arena.</h1>
         <p>
           Classic Ludo reimagined in a vibrant 3D arena! Challenge your friends offline, battle smart AI bots, and talk live with built-in voice chat.
         </p>
 
         <div class="download-group">
-          <!-- Direct APK Download -->
-          <a href="https://github.com/3dludo-arena/3dludo-arena.github.io/releases/download/v1.0/app-release.apk" download class="store-btn btn-apk">
-            <div style="font-size:1.7rem;">⬇️</div>
-            <div class="btn-text">
-              <small>Direct Install (Android)</small>
-              <span>Download APK</span>
-            </div>
-          </a>
-
           <!-- Indus Appstore Link -->
-          <a href="https://indusapp.store/9383cqpf" target="_blank" id="indusBtn" class="store-btn btn-indus">
+          <a href="https://indusapp.store/9383cqpf" target="_blank" rel="noopener noreferrer" id="indusBtn" class="store-btn btn-indus">
             <div style="font-size:1.7rem;">📱</div>
             <div class="btn-text">
               <small>Get it on</small>
@@ -387,12 +412,21 @@
             </div>
           </a>
 
-          <!-- Amazon Appstore Link (Live hote hi '#' ki jagah Amazon link daal dena) -->
-          <a href="#amazon-link" id="amazonBtn" class="store-btn btn-amazon">
+          <!-- Amazon Appstore Live Link -->
+          <a href="https://www.amazon.com/dp/B0H6NKMG9R" target="_blank" rel="noopener noreferrer" id="amazonBtn" class="store-btn btn-amazon">
             <div style="font-size:1.7rem;">🛒</div>
             <div class="btn-text">
-              <small>Coming Soon on</small>
+              <small>Available on</small>
               <span>Amazon Appstore</span>
+            </div>
+          </a>
+
+          <!-- Direct APK Download -->
+          <a href="https://github.com/3dludo-arena/3dludo-arena.github.io/releases/download/v1.0/app-release.apk" download class="store-btn btn-apk">
+            <div style="font-size:1.7rem;">⬇️</div>
+            <div class="btn-text">
+              <small>Direct Install (Android)</small>
+              <span>Download APK</span>
             </div>
           </a>
         </div>
@@ -410,7 +444,7 @@
           </div>
         </div>
         <strong style="font-size:1.1rem; letter-spacing:0.5px;">3D LUDO ARENA</strong>
-        <span style="color:var(--text-muted); font-size:0.88rem;">v1.0 • Fast, Smooth &amp; Lightweight</span>
+        <span style="color:var(--text-muted); font-size:0.88rem;">v1.1 • Fast, Smooth &amp; Lightweight</span>
         <div class="color-dots">
           <span class="dot" style="background:var(--red);"></span>
           <span class="dot" style="background:var(--green);"></span>
@@ -419,6 +453,21 @@
         </div>
       </div>
     </section>
+
+    <div class="highlights">
+      <div class="highlight-box">
+        <strong>100% Free</strong>
+        <span>Offline, AI &amp; Online Room Modes</span>
+      </div>
+      <div class="highlight-box">
+        <strong>Live Voice</strong>
+        <span>Real-Time In-Game Voice Chat</span>
+      </div>
+      <div class="highlight-box">
+        <strong>3 Stores</strong>
+        <span>Indus, Amazon &amp; Direct APK</span>
+      </div>
+    </div>
 
     <h2 class="section-title">Why Players Love 3D Ludo Arena</h2>
     <section class="features">
